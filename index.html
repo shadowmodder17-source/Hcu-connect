@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b91f32">
+<title>HCU Connect 100 — Meet. Connect. Belong.</title>
+<style>
+:root{--red:#b91f32;--yellow:#f2c230;--green:#16834a;--ink:#20212a;--muted:#687080;--bg:#f7f7f9;--line:#e9e9ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.stripe{height:5px;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--yellow) 33.3% 66.6%,var(--green) 66.6%)}
+header{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,16px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850}.logo{width:40px;height:40px;border-radius:13px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:10px;letter-spacing:1.3px;color:var(--muted)}nav{display:flex;gap:4px}nav button{border:0;background:transparent;padding:9px 12px;border-radius:10px;color:#555;font-weight:650}nav button.active,nav button:hover{background:#fff0f1;color:var(--red)}
+.btn{border:0;background:var(--red);color:#fff;padding:11px 17px;border-radius:12px;font-weight:750}.btn.alt{background:#fff;color:var(--red);border:1px solid #efcbd0}.btn.green{background:var(--green)}main{max-width:1050px;margin:auto;padding:32px 20px 65px}.page{display:none}.page.active{display:block}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;padding:25px 0 45px}.eyebrow{display:inline-block;background:#fff3d1;color:#71550a;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800}h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-3px;margin:18px 0}.red{color:var(--red)}.lead{font-size:18px;color:var(--muted);max-width:550px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.visual{background:linear-gradient(140deg,#fff,#fff0e7);border:1px solid #f0e3dc;border-radius:27px;padding:26px;box-shadow:0 14px 40px #2010200d}.visual-card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}.visual-card p,.muted{color:var(--muted)}.visual-card p{margin:4px 0}.feature-grid,.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature,.panel,.profile-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px}.feature h3{margin:6px 0}.feature p{margin:0;color:var(--muted);font-size:14px}.title h2{margin:0;font-size:27px}.title p{color:var(--muted);margin:3px 0 17px}.notice{background:#fff4d4;color:#66500b;padding:12px 14px;border-radius:12px;font-size:13px;margin:15px 0}.form-wrap{max-width:560px;margin:10px auto}.form-wrap h1{font-size:37px;letter-spacing:-1.5px}.field{width:100%;padding:12px;border:1px solid #dcdfe6;border-radius:11px;background:#fff;outline:none}.field:focus{border-color:var(--red);box-shadow:0 0 0 3px #b91f3215}.group{display:grid;gap:6px;margin:12px 0}.group label{font-size:13px;font-weight:750}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted)}.upload{display:flex;align-items:center;gap:14px;border:1px dashed #c9cbd4;border-radius:14px;padding:13px;background:#fcfcfd}.preview{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#f1e7e8;display:grid;place-items:center;color:var(--red);font-size:26px;font-weight:800;flex:none}.profile-card{padding:0;overflow:hidden}.cover{height:65px;background:linear-gradient(110deg,var(--red),#e4ae30)}.profile-info{padding:0 15px 15px}.profile-pic{width:62px;height:62px;border:4px solid white;border-radius:50%;object-fit:cover;margin-top:-32px;background:#f7e7e9}.tag{display:inline-block;background:#f1f2f5;border-radius:99px;padding:4px 8px;font-size:11px;margin:3px;color:#555}.profile-info h3{margin:4px 0 0}.empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed #d5d7de;border-radius:14px;background:#fff}footer{background:white;border-top:1px solid var(--line);padding:23px max(4vw,16px);color:var(--muted);font-size:13px}.modal-bg{position:fixed;inset:0;background:#10101899;display:none;place-items:center;padding:15px;z-index:20}.modal-bg.show{display:grid}.modal{background:white;padding:22px;border-radius:18px;width:min(430px,100%)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24242a;color:white;padding:11px 16px;border-radius:10px;display:none;z-index:30}
+@media(max-width:720px){header{padding:0 12px}nav button{font-size:12px;padding:8px 7px}.hero{grid-template-columns:1fr}.feature-grid,.profile-grid{grid-template-columns:1fr 1fr}.visual{padding:17px}}
+@media(max-width:480px){.brand small{display:none}.feature-grid,.profile-grid,.grid2{grid-template-columns:1fr}main{padding:22px 14px 50px}nav button{font-size:11px;padding:7px 5px}.top-join{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+<a class="brand" href="#" onclick="go('home');return false"><span class="logo">♥</span><span>HCU Connect 100<small>LEVEL 100 STUDENT COMMUNITY</small></span></a>
+<nav><button class="active" data-page="home" onclick="go('home')">Home</button><button data-page="discover" onclick="go('discover')">Discover</button><button data-page="connections" onclick="go('connections')">Connections</button></nav>
+<button class="btn top-join" id="headerAccount" onclick="go('join')">Join / Sign in</button>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><span class="eyebrow">A friendly HCU Level 100 community</span><h1>Your campus.<br><span class="red">Your people.</span></h1><p class="lead">Meet fellow Level 100 students, discover shared interests and build genuine friendships — one connection at a time.</p><div class="actions"><button class="btn" onclick="go('join')">Join the community</button><button class="btn alt" onclick="go('discover')">Discover people</button></div><p class="hint">Friendship first · Respect always</p></div><div class="visual"><div class="visual-card"><h3>Good people. Shared interests.</h3><p>Find your Level 100 people around campus.</p><p>📚 Study circles &nbsp; ⚽ Football &nbsp; 🎵 Music</p><p>💻 Tech &nbsp; 🎨 Creativity &nbsp; 🌱 Volunteering</p></div></div></div>
+<div class="title"><h2>Connection starts with community</h2><p>A welcoming space to get to know fellow students.</p></div>
+<div class="feature-grid"><div class="feature"><h3>✦ Discover people</h3><p>Find fellow Level 100 students and shared interests.</p></div><div class="feature"><h3>♡ Connect naturally</h3><p>Send a request and connect when the other person agrees.</p></div><div class="feature"><h3>🛡 Respect & safety</h3><p>Choose what to share and report or block unwanted contact.</p></div></div>
+<div class="notice">HCU Connect 100 is an independent student-community project, not an official university service unless formally approved by HCU.</div>
+</section>
+<section id="join" class="page"><div class="form-wrap"><div class="title"><h1>Join HCU Connect 100</h1><p>For HCU Level 100 students only. Complete your profile to join.</p></div><div class="panel">
+<div id="signupFields">\n<div class="group"><label for="fullName">Full name *</label><input id="fullName" class="field" maxlength="80" autocomplete="name" placeholder="Enter your name" required></div>
+<div class="group"><label for="course">Course / programme *</label><input id="course" class="field" maxlength="100" placeholder="e.g. Information Technology" required></div>
+<div class="group"><label for="level">Level</label><input id="level" class="field" value="100" readonly aria-readonly="true"></div>
+<div class="group"><label>Profile picture *</label><div class="upload"><img id="photoPreview" class="preview" alt="Profile picture preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Crect width='100%25' height='100%25' fill='%23f7e7e9'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='28' fill='%23b91f32'%3E%2B%3C/text%3E%3C/svg%3E"><div><input id="photo" type="file" accept="image/png,image/jpeg,image/webp" required><div class="hint">JPG, PNG or WebP · Max 5 MB</div></div></div></div>
+<div class="group"><label for="interests">Interests (optional)</label><input id="interests" class="field" maxlength="140" placeholder="Football, music, coding…"></div>
+</div>\n<div class="group"><label for="email">Email address *</label><input id="email" class="field" type="email" placeholder="Enter your email" autocomplete="email" required></div>
+<div class="group"><label for="password">Password *</label><input id="password" class="field" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required></div>
+<label class="hint"><input type="checkbox" id="agree"> I agree to follow the community rules, respect boundaries and use the platform responsibly.</label>
+<div class="notice">Your account uses email and password. After confirming your email, sign in to finish your profile and upload your picture.</div>
+<button class="btn" id="authAction" style="width:100%" onclick="submitAuth()">Create account</button>
+<button class="btn alt" id="authSwitch" style="width:100%;margin-top:9px" onclick="toggleAuthMode()">Already registered? Sign in</button>
+<p class="hint" id="authHint">Register with your email address and a password. No Google account or Google sign-in is used.</p>
+</div></div></section>
+<section id="discover" class="page"><div class="title"><h2>Discover your community</h2><p>Sign in to discover other Level 100 profiles.</p></div><div class="group"><input id="search" class="field" placeholder="Search by name, course or interests" oninput="renderProfiles()"></div><div id="profiles" class="profile-grid"></div></section>
+<section id="connections" class="page"><div class="title"><h2>Your connections</h2><p>Connection requests and accepted friends will appear here after backend setup.</p></div><div class="empty">Your connections space is ready for the next development step.</div></section>
+</main>
+<footer><b>HCU Connect 100</b> · Level 100 students. Meet. Connect. Belong. <br>Be kind. Respect boundaries. Protect personal information.</footer>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Paste your Supabase project URL and public anon/publishable key here.
+// NEVER put a service_role key in this public website.
+const SUPABASE_URL = "https://utctwikmzhlwjvgdbqen.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6xXVMy8owCv3g_9VeMBeyg_tLc2PHJM";
+let supabaseClient = null;
+if (window.supabase && !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_")) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+let authMode = "signup", signedInUser = null;
+const demoPeople=[
+ {name:"Kojo M.",course:"Information Technology",level:"100",interests:"Football, coding",initial:"K"},
+ {name:"Akua D.",course:"Business Administration",level:"100",interests:"Music, reading",initial:"A"},
+ {name:"Yaw B.",course:"Education",level:"100",interests:"Volunteering, books",initial:"Y"}
+];
+let currentPhoto="";
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="discover")renderProfiles()}
+document.getElementById("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){toast("Please choose a JPG, PNG or WebP image.");e.target.value="";return}if(f.size>5*1024*1024){toast("Image must be 5 MB or smaller.");e.target.value="";return}const r=new FileReader();r.onload=()=>{currentPhoto=r.result;document.getElementById("photoPreview").src=currentPhoto};r.readAsDataURL(f)});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3500)}
+function configured(){if(!supabaseClient){toast("Connect Supabase first: add your project URL and public key in index.html.");return false}return true}
+function setAuthMode(mode){
+ authMode=mode;
+ const signup=mode==="signup", complete=mode==="complete", signin=mode==="signin";
+ document.getElementById("authAction").textContent=signup?"Create account":complete?"Save profile":"Sign in";
+ document.getElementById("authSwitch").style.display=complete?"none":"block";
+ document.getElementById("authSwitch").textContent=signup?"Already registered? Sign in":"New here? Create an account";
+ document.getElementById("authHint").textContent=signup
+  ?"Register with your email address and a password. No Google sign-in is used."
+  :complete?"Your email is confirmed. Add a profile picture, check your details and save your profile."
+  :"Sign in with the email address and password you registered with.";
+ document.getElementById("signupFields").style.display=(signup||complete)?"block":"none";
+ document.getElementById("agree").parentElement.style.display=signup?"flex":"none";
+ ["fullName","course","level","photo"].forEach(id=>document.getElementById(id).required=signup||complete);
+}
+function toggleAuthMode(){setAuthMode(authMode==="signup"?"signin":"signup")}
+async function submitAuth(){
+ if(!configured())return;
+ const email=document.getElementById("email").value.trim().toLowerCase(),password=document.getElementById("password").value;
+ if(!email||!password){toast("Enter your email address and password.");return}
+ const btn=document.getElementById("authAction");btn.disabled=true;
+ try{
+  if(authMode==="signin"){
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+   signedInUser=data.user;
+   const {data:existing,error:profileError}=await supabaseClient.from("profiles").select("id").eq("id",signedInUser.id).maybeSingle();
+   if(profileError)throw profileError;
+   if(!existing){
+    const meta=signedInUser.user_metadata||{};
+    document.getElementById("fullName").value=meta.full_name||"";
+    document.getElementById("course").value=meta.course||"";
+    document.getElementById("level").value="100";
+    document.getElementById("interests").value=meta.interests||"";
+    document.getElementById("photo").value="";
+    currentPhoto="";
+    document.getElementById("photoPreview").src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Crect width='100%25' height='100%25' fill='%23f7e7e9'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='28' fill='%23b91f32'%3E%2B%3C/text%3E%3C/svg%3E";
+    setAuthMode("complete");
+    toast("Email confirmed. Add your profile picture, then tap Save profile.");
+    return;
+   }
+   await updateHeader();await loadProfiles();toast("Signed in successfully.");go("discover");return;
+  }
+  if(authMode==="complete"){
+   const file=document.getElementById("photo").files[0];
+   if(!signedInUser)throw new Error("Please sign in again.");
+   if(!file){toast("Choose a profile picture to continue.");return}
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){toast("Choose JPG, PNG or WebP, maximum 5 MB.");return}
+   await saveProfile(file);await updateHeader();await loadProfiles();toast("Your profile is complete.");go("discover");return;
+  }
+  const name=document.getElementById("fullName").value.trim(),course=document.getElementById("course").value.trim(),file=document.getElementById("photo").files[0],interests=document.getElementById("interests").value.trim();
+  if(!name||!course||!file){toast("Full name, course and profile picture are required.");return}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){toast("Choose JPG, PNG or WebP, maximum 5 MB.");return}
+  if(password.length<8){toast("Password must be at least 8 characters.");return}
+  if(!document.getElementById("agree").checked){toast("Please accept the community rules.");return}
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,course,level:"100",interests}}});if(error)throw error;
+  if(data.session){
+   signedInUser=data.user;await saveProfile(file);await updateHeader();await loadProfiles();toast("Your account and profile are ready.");go("discover");
+  }else{
+   setAuthMode("signin");
+   toast("Account created. Check your email and confirm it, then sign in to finish your profile.");
+  }
+ }catch(e){toast(e.message||"Authentication failed.")}finally{btn.disabled=false}
+}
+async function saveProfile(file){
+ if(!signedInUser)throw new Error("Please sign in again.");
+ const path=signedInUser.id+"/avatar-"+Date.now()+"."+file.name.split(".").pop().toLowerCase();
+ const {error:uploadError}=await supabaseClient.storage.from("profile-pictures").upload(path,file,{upsert:true,contentType:file.type});
+ if(uploadError)throw new Error("STORAGE UPLOAD FAILED: "+uploadError.message);
+ const {data:urlData}=supabaseClient.storage.from("profile-pictures").getPublicUrl(path);
+ const meta=signedInUser.user_metadata||{};
+ const profile={id:signedInUser.id,full_name:document.getElementById("fullName").value.trim()||meta.full_name,course:document.getElementById("course").value.trim()||meta.course,level:document.getElementById("level").value||meta.level||"100",interests:document.getElementById("interests").value.trim()||meta.interests||"",avatar_url:urlData.publicUrl};
+ const {error}=await supabaseClient.from("profiles").upsert(profile,{onConflict:"id"});
+ if(error)throw new Error("PROFILE SAVE FAILED: "+error.message);
+}
+async function updateHeader(){const b=document.getElementById("headerAccount");if(signedInUser){b.textContent="Sign out";b.onclick=async()=>{await supabaseClient.auth.signOut();signedInUser=null;b.textContent="Join / Sign in";b.onclick=()=>go("join");go("home");toast("Signed out.")}}else{b.textContent="Join / Sign in";b.onclick=()=>go("join")}}
+async function loadProfiles(){if(!supabaseClient||!signedInUser)return;const {data,error}=await supabaseClient.from("profiles").select("id,full_name,course,level,interests,avatar_url").eq("level","100").order("created_at",{ascending:false});if(error){toast("Could not load profiles: "+error.message);return}const root=document.getElementById("profiles");root.innerHTML=(data||[]).filter(p=>p.id!==signedInUser.id).map(p=>`<article class="profile-card"><div class="cover"></div><div class="profile-info"><img class="profile-pic" src="${safe(p.avatar_url||"")}" alt="Student profile picture"><h3>${safe(p.full_name||"HCU student")}</h3><div class="muted">${safe(p.course||"")} · Level ${safe(p.level||"")}</div><div>${(p.interests||"").split(",").filter(Boolean).map(x=>`<span class="tag">${safe(x.trim())}</span>`).join("")}</div></div></article>`).join("")||'<div class="empty">No other student profiles yet.</div>'}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProfiles(){if(supabaseClient&&signedInUser){loadProfiles();return}document.getElementById("profiles").innerHTML='<div class="empty">Sign in to discover real HCU Connect 100 profiles.</div>'}
+if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{signedInUser=data.session?.user||null;updateHeader();if(signedInUser)loadProfiles()});supabaseClient.auth.onAuthStateChange((_event,session)=>{signedInUser=session?.user||null;updateHeader()})}
+setAuthMode("signup");
+renderProfiles();
+</script>
+<!--
+REAL LAUNCH CHECKLIST (keep secrets out of this public file):
+- Create a Supabase project. Enable Email + Password authentication; Google OAuth is not required.
+- Replace SUPABASE_URL and SUPABASE_ANON_KEY above with the project URL and public anon/publishable key (never service_role).
+- Create profiles table with id linked to auth.users, full_name, course, level,
+  avatar_url, interests, created_at. Add RLS policies: authenticated users may
+  read profiles; each user may insert/update only the row where id = auth.uid().
+- Create a Storage bucket named profile-pictures. Add Storage policies allowing
+  authenticated users to upload/update only objects in their own uid folder.
+  This prototype uses public image URLs; review privacy before public launch.
+- Add Row Level Security policies for profiles and connections. Users must not
+  be able to edit another student's profile or read private data.
+- Add connections and messages tables with policies restricting messages to
+  mutually accepted connections.
+- Restrict registration and profile discovery to Level 100 students. The front-end
+  sets level to 100, but enforce this in database policies or an approval process.
+- Verify HCU student eligibility using an approved school email domain or
+  controlled invitation/manual approval. Confirm the exact domain with HCU;
+  do not assume it.
+- Add privacy notice, terms, moderation/reporting workflow, account deletion,
+  and a support contact. Obtain permission for HCU name/logo before implying
+  official endorsement.
+- Test with a small invited group before public launch.
+-->
+</body></html>
