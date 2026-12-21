@@ -17,7 +17,7 @@ header{height:70px;background:white;border-bottom:1px solid var(--line);display:
 <div class="stripe"></div>
 <header>
 <a class="brand" href="#" onclick="go('home');return false"><span class="logo">♥</span><span>HCU Connect 100<small>LEVEL 100 STUDENT COMMUNITY</small></span></a>
-<nav><button class="active" data-page="home" onclick="go('home')">Home</button><button data-page="discover" onclick="go('discover')">Discover</button><button data-page="connections" onclick="go('connections')">Connections</button></nav>
+<nav><button class="active" data-page="home" onclick="go('home')">Home</button><button data-page="discover" onclick="go('discover')">Discover</button><button data-page="connections" onclick="go('connections')">Connections</button><button data-page="account" onclick="go('account')">My Account</button></nav>
 <button class="btn top-join" id="headerAccount" onclick="go('join')">Join / Sign in</button>
 </header>
 <main>
@@ -43,6 +43,7 @@ header{height:70px;background:white;border-bottom:1px solid var(--line);display:
 </div></div></section>
 <section id="discover" class="page"><div class="title"><h2>Discover your community</h2><p>Sign in to discover other Level 100 profiles.</p></div><div class="group"><input id="search" class="field" placeholder="Search by name, course or interests" oninput="renderProfiles()"></div><div id="profiles" class="profile-grid"></div></section>
 <section id="connections" class="page"><div class="title"><h2>Your connections</h2><p>Connection requests and accepted friends will appear here after backend setup.</p></div><div class="empty">Your connections space is ready for the next development step.</div></section>
+<section id="account" class="page"><div class="title"><h2>My Account</h2><p>View and manage your HCU Connect 100 profile.</p></div><div id="myAccountContent" class="panel"><div class="empty">Sign in to view your account.</div></div></section>
 </main>
 <footer><b>HCU Connect 100</b> · Level 100 students. Meet. Connect. Belong. <br>Be kind. Respect boundaries. Protect personal information.</footer>
 <div id="toast" class="toast"></div>
@@ -63,7 +64,7 @@ const demoPeople=[
  {name:"Yaw B.",course:"Education",level:"100",interests:"Volunteering, books",initial:"Y"}
 ];
 let currentPhoto="";
-function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="discover")renderProfiles()}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="discover")renderProfiles();if(id==="account")loadMyAccount()}
 document.getElementById("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){toast("Please choose a JPG, PNG or WebP image.");e.target.value="";return}if(f.size>5*1024*1024){toast("Image must be 5 MB or smaller.");e.target.value="";return}const r=new FileReader();r.onload=()=>{currentPhoto=r.result;document.getElementById("photoPreview").src=currentPhoto};r.readAsDataURL(f)});
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3500)}
 function configured(){if(!supabaseClient){toast("Connect Supabase first: add your project URL and public key in index.html.");return false}return true}
@@ -111,9 +112,8 @@ async function submitAuth(){
   if(authMode==="complete"){
    const file=document.getElementById("photo").files[0];
    if(!signedInUser)throw new Error("Please sign in again.");
-   if(!file){toast("Choose a profile picture to continue.");return}
-   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){toast("Choose JPG, PNG or WebP, maximum 5 MB.");return}
-   await saveProfile(file);await updateHeader();await loadProfiles();toast("Your profile is complete.");go("discover");return;
+   if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)){toast("Choose JPG, PNG or WebP, maximum 5 MB.");return}
+   await saveProfile(file||null);await updateHeader();await loadProfiles();await loadMyAccount();toast("Your profile is complete.");go("account");return;
   }
   const name=document.getElementById("fullName").value.trim(),course=document.getElementById("course").value.trim(),file=document.getElementById("photo").files[0],interests=document.getElementById("interests").value.trim();
   if(!name||!course||!file){toast("Full name, course and profile picture are required.");return}
@@ -122,7 +122,7 @@ async function submitAuth(){
   if(!document.getElementById("agree").checked){toast("Please accept the community rules.");return}
   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,course,level:"100",interests}}});if(error)throw error;
   if(data.session){
-   signedInUser=data.user;await saveProfile(file);await updateHeader();await loadProfiles();toast("Your account and profile are ready.");go("discover");
+   signedInUser=data.user;await saveProfile(file);await updateHeader();await loadProfiles();await loadMyAccount();toast("Your account and profile are ready.");go("account");
   }else{
    setAuthMode("signin");
    toast("Account created. Check your email and confirm it, then sign in to finish your profile.");
@@ -131,16 +131,31 @@ async function submitAuth(){
 }
 async function saveProfile(file){
  if(!signedInUser)throw new Error("Please sign in again.");
- const path=signedInUser.id+"/avatar-"+Date.now()+"."+file.name.split(".").pop().toLowerCase();
- const {error:uploadError}=await supabaseClient.storage.from("profile-pictures").upload(path,file,{upsert:true,contentType:file.type});
- if(uploadError)throw new Error("STORAGE UPLOAD FAILED: "+uploadError.message);
- const {data:urlData}=supabaseClient.storage.from("profile-pictures").getPublicUrl(path);
+ let avatarUrl="";
+ if(file){
+  const path=signedInUser.id+"/avatar-"+Date.now()+"."+file.name.split(".").pop().toLowerCase();
+  const {error:uploadError}=await supabaseClient.storage.from("profile-pictures").upload(path,file,{upsert:true,contentType:file.type});
+  if(uploadError)throw new Error("STORAGE UPLOAD FAILED: "+uploadError.message);
+  const {data:urlData}=supabaseClient.storage.from("profile-pictures").getPublicUrl(path);avatarUrl=urlData.publicUrl;
+ }else{
+  const {data:existing}=await supabaseClient.from("profiles").select("avatar_url").eq("id",signedInUser.id).maybeSingle();avatarUrl=existing?.avatar_url||"";
+ }
  const meta=signedInUser.user_metadata||{};
- const profile={id:signedInUser.id,full_name:document.getElementById("fullName").value.trim()||meta.full_name,course:document.getElementById("course").value.trim()||meta.course,level:document.getElementById("level").value||meta.level||"100",interests:document.getElementById("interests").value.trim()||meta.interests||"",avatar_url:urlData.publicUrl};
+ const profile={id:signedInUser.id,full_name:document.getElementById("fullName").value.trim()||meta.full_name,course:document.getElementById("course").value.trim()||meta.course,level:document.getElementById("level").value||meta.level||"100",interests:document.getElementById("interests").value.trim()||meta.interests||"",avatar_url:avatarUrl};
  const {error}=await supabaseClient.from("profiles").upsert(profile,{onConflict:"id"});
  if(error)throw new Error("PROFILE SAVE FAILED: "+error.message);
 }
-async function updateHeader(){const b=document.getElementById("headerAccount");if(signedInUser){b.textContent="Sign out";b.onclick=async()=>{await supabaseClient.auth.signOut();signedInUser=null;b.textContent="Join / Sign in";b.onclick=()=>go("join");go("home");toast("Signed out.")}}else{b.textContent="Join / Sign in";b.onclick=()=>go("join")}}
+async function updateHeader(){const b=document.getElementById("headerAccount");if(signedInUser){b.textContent="Sign out";b.onclick=async()=>{await supabaseClient.auth.signOut();signedInUser=null;b.textContent="Join / Sign in";b.onclick=()=>go("join");document.getElementById("myAccountContent").innerHTML='<div class="empty">Sign in to view your account.</div>';go("home");toast("Signed out.")}}else{b.textContent="Join / Sign in";b.onclick=()=>go("join")}}
+async function loadMyAccount(){
+ const root=document.getElementById("myAccountContent");
+ if(!signedInUser){root.innerHTML='<div class="empty">You are not signed in. <button class="btn" onclick="go(\'join\')">Sign in</button></div>';return}
+ root.innerHTML='<div class="empty">Loading your account…</div>';
+ const {data,error}=await supabaseClient.from("profiles").select("id,full_name,course,level,interests,avatar_url").eq("id",signedInUser.id).maybeSingle();
+ if(error){root.innerHTML='<div class="empty">Could not load your account: '+safe(error.message)+'</div>';return}
+ if(!data){root.innerHTML='<div class="empty">Your profile has not been created yet. <button class="btn" onclick="go(\'join\')">Complete profile</button></div>';return}
+ root.innerHTML=`<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img src="${safe(data.avatar_url||'')}" alt="Your profile picture" style="width:100px;height:100px;border-radius:50%;object-fit:cover;background:#f4e8e9"><div><h2 style="margin:0 0 5px">${safe(data.full_name||'HCU student')}</h2><div class="muted">${safe(data.course||'')} · Level ${safe(data.level||'100')}</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><p><b>Email:</b> ${safe(signedInUser.email||'')}</p><p><b>Interests:</b> ${safe(data.interests||'Not added yet')}</p><button class="btn" onclick="editMyAccount()">Edit my profile</button>`;
+}
+function editMyAccount(){go("join");setAuthMode("complete");supabaseClient.from("profiles").select("full_name,course,level,interests").eq("id",signedInUser.id).maybeSingle().then(({data})=>{if(!data)return;document.getElementById("fullName").value=data.full_name||"";document.getElementById("course").value=data.course||"";document.getElementById("level").value=data.level||"100";document.getElementById("interests").value=data.interests||"";document.getElementById("photo").required=false;document.getElementById("authHint").textContent="Update your details and choose a new picture only if you want to change it.";});}
 async function loadProfiles(){if(!supabaseClient||!signedInUser)return;const {data,error}=await supabaseClient.from("profiles").select("id,full_name,course,level,interests,avatar_url").eq("level","100").order("created_at",{ascending:false});if(error){toast("Could not load profiles: "+error.message);return}const root=document.getElementById("profiles");root.innerHTML=(data||[]).filter(p=>p.id!==signedInUser.id).map(p=>`<article class="profile-card"><div class="cover"></div><div class="profile-info"><img class="profile-pic" src="${safe(p.avatar_url||"")}" alt="Student profile picture"><h3>${safe(p.full_name||"HCU student")}</h3><div class="muted">${safe(p.course||"")} · Level ${safe(p.level||"")}</div><div>${(p.interests||"").split(",").filter(Boolean).map(x=>`<span class="tag">${safe(x.trim())}</span>`).join("")}</div></div></article>`).join("")||'<div class="empty">No other student profiles yet.</div>'}
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderProfiles(){if(supabaseClient&&signedInUser){loadProfiles();return}document.getElementById("profiles").innerHTML='<div class="empty">Sign in to discover real HCU Connect 100 profiles.</div>'}
